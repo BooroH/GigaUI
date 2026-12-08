@@ -16,11 +16,12 @@ GigaUI passes the Age of Conan Patcher's file integrity check. (no core game fil
 - Rotation simulator - plan and test your combo rotations
 - Overhead debuff tracker - see debuffs above enemy nameplates
 
-<br> ## How to install?
+## How to install?
 
 Download the latest version, extract it, and run GigaUI.exe. If a Windows warning appears, click "More info" and then "Run anyway" to proceed. Windows shows a warning because the exe is not code-signed (signing certificates are costly for a free project).
-
 <br>Latest release : https://github.com/BooroH/GigaUI/releases/latest
+
+## support
 <br>Bug reports & suggestions: [GitHub Issues](https://github.com/BooroH/GigaUI/issues)
 <br>YouTube : https://www.youtube.com/@booro7349
 <br>Discord DM: official_booro
