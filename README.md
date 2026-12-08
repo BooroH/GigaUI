@@ -1,4 +1,4 @@
-# GigaUI – Read the Fight. Win the Fight.
+## GigaUI – Read the Fight. Win the Fight.
 GigaUI is a custom UI for Age of Coan, designed to help you unlock your full potential.
 
 Don’t let a hard-to-read UI cause you to lose a fight.
