@@ -13,8 +13,8 @@ Since GigaUI is a 100% legitimate UI, there are no issues with launching the gam
 - Built-in DPS parser – no background app required
 
 **Coming Soon**
-- Rotation simulator
-- Overhead debuff tracker
+- Rotation simulator - plan and test your combo rotations
+- Overhead debuff tracker - see debuffs above enemy nameplates
 
 <br>**How to install?**
 
