@@ -3,7 +3,7 @@ GigaUI is a custom UI for Age of Conan, designed to help you unlock your full po
 
 Don’t let a hard-to-read UI cause you to lose a fight.
 
-Since GigaUI is a 100% legitimate UI, there are no issues with launching the game via the Age of Conan Patcher.
+GigaUI passes the Age of Conan Patcher's file integrity check, no core game files are modified.
 
 <br>**Features**
 - Good readability - designed levels to make important information stand out more
