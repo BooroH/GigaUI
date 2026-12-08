@@ -1,0 +1,2 @@
+/unloadclip GigaUI_Analyzer.swf
+/loadclip GigaUI_Analyzer.swf

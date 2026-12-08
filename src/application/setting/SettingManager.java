@@ -140,6 +140,10 @@ public class SettingManager {
 			sb.append("stackColor=").append(settings.getStackColor()).append("\n");
 			sb.append("timerLayout=").append(settings.getTimerLayout()).append("\n");
 			sb.append("stackPlateAlpha=").append(settings.getStackPlateAlpha()).append("\n");
+			sb.append("globalChatColor=").append(settings.getGlobalChatColor()).append("\n");
+			sb.append("groupChatColor=").append(settings.getGroupChatColor()).append("\n");
+			sb.append("raidChatColor=").append(settings.getRaidChatColor()).append("\n");
+			sb.append("emoteViewLayout=").append(settings.getEmoteViewLayout()).append("\n");
 
 			Files.write(file.toPath(), sb.toString().getBytes());
 		} catch (IOException ex) {
@@ -169,19 +173,15 @@ public class SettingManager {
 						break;
 					case "perk_size":
 						settings.setPerk_size(Integer.parseInt(value));
-						loadedKeys.add(key);
 						break;
 					case "dirSlot_size":
 						settings.setDirSlot_size(Integer.parseInt(value));
-						loadedKeys.add(key);
 						break;
 					case "bottomBar_row":
 						settings.setBottomBar_row(Integer.parseInt(value));
-						loadedKeys.add(key);
 						break;
 					case "bottomBar_column":
 						settings.setBottomBar_column(Integer.parseInt(value));
-						loadedKeys.add(key);
 						break;
 					case "bottomBar_Pos_Y":
 						settings.setBottomBar_Pos_Y(Integer.parseInt(value));
@@ -308,6 +308,7 @@ public class SettingManager {
 						break;
 					case "top_buff_size":
 						settings.setTop_buff_size(Integer.parseInt(value));
+						loadedKeys.add(key);
 						break;
 					case "top_buff_spacing":
 						settings.setTop_buff_spacing(Integer.parseInt(value));
@@ -374,6 +375,7 @@ public class SettingManager {
 						break;
 					case "csi_size":
 						settings.setCsi_size(Integer.parseInt(value));
+						loadedKeys.add(key);
 						break;
 					case "csi_bg_alpha":
 						settings.setCsi_bg_alpha(Integer.parseInt(value));
@@ -528,11 +530,23 @@ public class SettingManager {
 					case "timerLayout":
 						settings.setTimerLayout(value);
 						break;
+					case "globalChatColor":
+						settings.setGlobalChatColor(value);
+						break;
+					case "groupChatColor":
+						settings.setGroupChatColor(value);
+						break;
+					case "raidChatColor":
+						settings.setRaidChatColor(value);
+						break;
+					case "emoteViewLayout":
+						settings.setEmoteViewLayout(value);
+						break;
 					}
 				}
 			}
 			
-			List<String> requiredKeys = Arrays.asList("slot_size", "bottomBar_row", "bottomBar_column");
+			List<String> requiredKeys = Arrays.asList("slot_size", "top_buff_size", "csi_size");
 			for (String key : requiredKeys) {
 				if (!loadedKeys.contains(key)) {
 					return false;
@@ -569,6 +583,7 @@ public class SettingManager {
 		SoulFragmentBar.readSoulFragmentBar(customizedDir);
 		FloatingShortcutBarH.readFloatingShortcutBarH(customizedDir);
 		TextColors.readTextColors(customizedDir);
+		EmoteView.readEmoteView(customizedDir);
 
 		correctPortraitLayoutDiff();
 	}

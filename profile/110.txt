@@ -1,6 +1,4 @@
 slot_size=63
-perk_size=49
-dirSlot_size=61
 lPortrait_x=-293
 rPortrait_x=293
 tot_name_layout_bottom=-10
@@ -29,5 +27,5 @@ raid_hp_height=15
 raid_hp_width=119
 sidebar_slot_size=59
 targetOfTargetX=238
-toT_layout_top=-14
+toT_layout_top=-12
 lPortrait_hp_height=43

@@ -85,20 +85,20 @@
 	<HTMLColor name="ctch_gm_name"          		color="0xe38f35"/>
 	<HTMLColor name="ctch_gm_text"          		color="0xe38f35"/>
 
-	<HTMLColor name="ctch_misc_name"        		color="0xb8b1aa"/>
-	<HTMLColor name="ctch_misc_text"        		color="0xb8b1aa"/>
+	<HTMLColor name="ctch_misc_name"        		color="0xvar_globalChatColor"/>
+	<HTMLColor name="ctch_misc_text"        		color="0xvar_globalChatColor"/>
 
-	<HTMLColor name="ctch_newbie_name"      		color="0xb8b1aa"/>
-	<HTMLColor name="ctch_newbie_text"      		color="0xb8b1aa"/>
+	<HTMLColor name="ctch_newbie_name"      		color="0xvar_globalChatColor"/>
+	<HTMLColor name="ctch_newbie_text"      		color="0xvar_globalChatColor"/>
 
-	<HTMLColor name="ctch_news_name"        		color="0xb8b1aa"/>
-	<HTMLColor name="ctch_news_text"        		color="0xb8b1aa"/>
+	<HTMLColor name="ctch_news_name"        		color="0xvar_globalChatColor"/>
+	<HTMLColor name="ctch_news_text"        		color="0xvar_globalChatColor"/>
 
-	<HTMLColor name="ctch_pgroup_name"      		color="0xb8b1aa"/>
-	<HTMLColor name="ctch_pgroup_text"      		color="0xb8b1aa"/>
+	<HTMLColor name="ctch_pgroup_name"      		color="0xvar_globalChatColor"/>
+	<HTMLColor name="ctch_pgroup_text"      		color="0xvar_globalChatColor"/>
 
-	<HTMLColor name="ctch_seekingteam_name" 		color="0xb8b1aa"/>
-	<HTMLColor name="ctch_seekingteam_text" 		color="0xb8b1aa"/>
+	<HTMLColor name="ctch_seekingteam_name" 		color="0xvar_globalChatColor"/>
+	<HTMLColor name="ctch_seekingteam_text" 		color="0xvar_globalChatColor"/>
 
 	<HTMLColor name="ctch_vicinity_name"    		color="standard_bright"/>
 	<HTMLColor name="ctch_vicinity_text"    		color="standard_bright"/>
@@ -109,11 +109,11 @@
 	<HTMLColor name="ctch_shout_name"       		color="0xffffff"/>
 	<HTMLColor name="ctch_shout_text"       		color="0xffffff"/>
 
-	<HTMLColor name="ctch_team_name"        		color="0x6ea0ff"/>
-	<HTMLColor name="ctch_team_text"        		color="0x6ea0ff"/>
+	<HTMLColor name="ctch_team_name"        		color="0xvar_groupChatColor"/>
+	<HTMLColor name="ctch_team_text"        		color="0xvar_groupChatColor"/>
 
-	<HTMLColor name="ctch_raid_name"        		color="0xd27813"/>
-	<HTMLColor name="ctch_raid_text"        		color="0xd27813"/>
+	<HTMLColor name="ctch_raid_name"        		color="0xvar_raidChatColor"/>
+	<HTMLColor name="ctch_raid_text"        		color="0xvar_raidChatColor"/>
 
 	<HTMLColor name="ctch_tell_name"        		color="0xce6bce"/>
 	<HTMLColor name="ctch_tell_text"        		color="0xce6bce"/>

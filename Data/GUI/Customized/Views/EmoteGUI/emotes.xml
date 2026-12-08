@@ -1,6 +1,41 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes" ?>
 <!-- $Change: 591162 $ (must be within the first 200 characters of the file) -->
 <EmoteData name="EmoteData">
+	<EmoteGroups name="EmoteGroups">
+		<EmoteGroup link="GroupButton1" display_name="&lt;localized token=TXT_Positive category=Emotes /&gt;">
+			<Emote cmd_name="GigaUI_Analyzer.txt"/>
+		</EmoteGroup>
+		<EmoteGroup link="GroupButton2" display_name="&lt;localized token=TXT_Positive category=Emotes /&gt;">
+			<Emote cmd_name="setoption AudioVolumeMaster 0.0"/>
+		</EmoteGroup>
+		<EmoteGroup link="GroupButton3" display_name="&lt;localized token=TXT_Positive category=Emotes /&gt;">
+			<Emote cmd_name="setoption AudioVolumeMaster 0.3"/>
+		</EmoteGroup>
+		<EmoteGroup link="GroupButton4" display_name="&lt;localized token=TXT_Positive category=Emotes /&gt;">
+			<Emote cmd_name="setoption AudioVolumeMaster 0.8"/>
+		</EmoteGroup>
+		<EmoteGroup link="GroupButton5" display_name="&lt;localized token=TXT_Positive category=Emotes /&gt;">
+			<Emote cmd_name="setoption SpellEffect_DisplayLevel 0"/>
+		</EmoteGroup>
+		<EmoteGroup link="GroupButton6" display_name="&lt;localized token=TXT_Positive category=Emotes /&gt;">
+			<Emote cmd_name="setoption SpellEffect_DisplayLevel 1"/>
+		</EmoteGroup>
+		<EmoteGroup link="GroupButton7" display_name="&lt;localized token=TXT_Positive category=Emotes /&gt;">
+			<Emote cmd_name="setoption SpellEffect_DisplayLevel 3"/>
+		</EmoteGroup>
+		<EmoteGroup link="GroupButton8" display_name="&lt;localized token=TXT_Positive category=Emotes /&gt;">
+			<Emote cmd_name="allyOverhead_on.txt"/>
+		</EmoteGroup>
+		<EmoteGroup link="GroupButton9" display_name="&lt;localized token=TXT_Positive category=Emotes /&gt;">
+			<Emote cmd_name="allyOverhead_off.txt"/>
+		</EmoteGroup>
+		<EmoteGroup link="GroupButton10" display_name="&lt;localized token=TXT_Positive category=Emotes /&gt;">
+			<Emote cmd_name="logcombat on"/>
+		</EmoteGroup>
+		<EmoteGroup link="GroupButton11" display_name="&lt;localized token=TXT_Positive category=Emotes /&gt;">
+			<Emote cmd_name="logcombat off"/>
+		</EmoteGroup>
+	</EmoteGroups>
 	<EmotesAll name="EmotesAll">
 		<Emote cmd_name="afraid" display_name="&lt;localized token=TXT_Afraid category=Emotes /&gt;"/>
 		<Emote cmd_name="amused" display_name="&lt;localized token=TXT_Amused category=Emotes /&gt;"/>

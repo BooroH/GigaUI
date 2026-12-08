@@ -5,7 +5,6 @@ import java.util.regex.Pattern;
 
 import application.setting.Settings;
 import application.util.FileManager;
-import application.util.ImageManager;
 import application.util.ImageManagerV2;
 
 public class CSIView {
@@ -26,7 +25,7 @@ public class CSIView {
 		// 다크모드 컬러
 		Matcher m;
 		Pattern p;
-		p = Pattern.compile("bitmap_gfx=\"../../Customized/gfx/bottombar/[^\"]*_c_(-?\\d+)_(-?\\d+)_(-?\\d+)\\.png\"");
+		p = Pattern.compile("bitmap_gfx=\"../../Customized/gfx/csi/[^\"]*_c_(-?\\d+)_(-?\\d+)_(-?\\d+)\\.png\"");
 		m = p.matcher(content);
 
 		if (m.find()) {
@@ -50,39 +49,30 @@ public class CSIView {
 			settings.setCsi_size(width);
 		}
 
-		// 슬롯bg 알파추출
-		p = Pattern.compile("bitmap_gfx\\s*=\\s*\"[^\"]*a(\\d+)");
-		m = p.matcher(content);
-
+		// 슬롯bg 알파추출: from the Slot template's image name, slot_a<alpha>.png or slot_a<alpha>_c_<h>_<c>_<l>.png
+		m = Pattern.compile("<template:BitmapView\\b[^>]*\\btemplate:name=\"Slot\"[^>]*>").matcher(content);
 		if (m.find()) {
-			int value = Integer.parseInt(m.group(1));
-			settings.setCsi_bg_alpha(value);
+			Matcher a = Pattern.compile("\\bbitmap_gfx=\"[^\"]*/slot_a(\\d+)[_.]").matcher(m.group());
+			if (a.find()) settings.setCsi_bg_alpha(Integer.parseInt(a.group(1)));
 		}
 
 		// 하이라이트 알파추출
-		settings.setCsi_highlight_alpha(1.0);
-		p = Pattern.compile("view_alpha=\"([0-9]*\\.?[0-9]+)\"");
-		m = p.matcher(content);
-
+		double alpha = 1.0;
+		m = Pattern.compile("<template:BitmapView\\b[^>]*\\btemplate:name=\"Miss\"[^>]*>").matcher(content);
 		if (m.find()) {
-			double alpha = Double.parseDouble(m.group(1));
-			settings.setCsi_highlight_alpha(alpha);
+			Matcher a = Pattern.compile("\\bview_alpha=\"([0-9]*\\.?[0-9]+)\"").matcher(m.group());
+			if (a.find()) alpha = Double.parseDouble(a.group(1));
 		}
+		settings.setCsi_highlight_alpha(alpha);
 
 		// 갭
-		p = Pattern.compile("layout_borders=\"Rect\\((-?\\d+),(-?\\d+),(-?\\d+),(-?\\d+)\\)\"");
-		m = p.matcher(content);
+		int gap = 0;
+		m = Pattern.compile("<template:BitmapView\\b[^>]*\\btemplate:name=\"Slot\"[^>]*>").matcher(content);
 		if (m.find()) {
-			int first = Integer.parseInt(m.group(1));
-			int second = Integer.parseInt(m.group(2));
-			int third = Integer.parseInt(m.group(3));
-			int fourth = Integer.parseInt(m.group(4));
-
-			int gap = first +second + third + fourth;
-			settings.setCsi_gap(gap);
-		} else {
-			settings.setCsi_gap(0);
+			Matcher b = Pattern.compile("\\blayout_borders=\"Rect\\((-?\\d+),(-?\\d+),(-?\\d+),(-?\\d+)\\)\"").matcher(m.group());
+			if (b.find()) for (int i = 1; i <= 4; i++) gap += Integer.parseInt(b.group(i));
 		}
+		settings.setCsi_gap(gap);
 
 	}
 
@@ -102,21 +92,21 @@ public class CSIView {
 		// bg 다크모드 컬러
 		String chroma_code = "";
 
-		String slot_souceImgDir = customizedDir + "/gfx/bottombar/dir_a" + settings.getCsi_bg_alpha() + ".png";
-		String slot_customImgDir = customizedDir + "/gfx/bottombar/dir_a" + settings.getCsi_bg_alpha() + ".png";
+		String slot_souceImgDir = customizedDir + "/gfx/csi/slot_a" + settings.getCsi_bg_alpha() + ".png";
+		String slot_customImgDir = customizedDir + "/gfx/csi/slot_a" + settings.getCsi_bg_alpha() + ".png";
 
 		if (settings.getCsi_bg_lightness() == 0) {
 			chroma_code = "";
 		} else {
 			chroma_code = "_c_0_0_" + String.valueOf(settings.getCsi_bg_lightness());
 
-			slot_customImgDir = customizedDir + "/gfx/bottombar/dir_a" + settings.getCsi_bg_alpha() + chroma_code
+			slot_customImgDir = customizedDir + "/gfx/csi/slot_a" + settings.getCsi_bg_alpha() + chroma_code
 					+ ".png";
 
 			ImageManagerV2.process(slot_souceImgDir, slot_customImgDir, 0, 0, settings.getCsi_bg_lightness());
 		}
 
-		imgFile = "dir_a" + settings.getCsi_bg_alpha() + chroma_code + ".png";
+		imgFile = "slot_a" + settings.getCsi_bg_alpha() + chroma_code + ".png";
 
 		content = content.replaceAll("var_img_file", imgFile);
 
@@ -163,33 +153,25 @@ public class CSIView {
 		String layout_borders = "";
 		String icon_layout_borders = "";
 		String end_img = "";
-		//String start_img = "";
 
 		if (gap % 2 == 0) {
 			x1 = gap / 2;
 			x2 = gap / 2;
 		} else {
-			x1 = gap / 2 - 1;
-			x2 = gap / 2;
+			x1 = gap / 2;
+			x2 = gap / 2 - 1;
 		}
 
 		if (settings.getIsCSIHorizontal() == 0) {
-			csi_layout = new String("vertical");
+			csi_layout = "vertical";
 			if (gap != 0) {
 				layout_borders = " layout_borders=\"Rect(0," + String.valueOf(x1) + ",0," + String.valueOf(x2) + ")\"";
 				icon_layout_borders = " layout_borders=\"Rect(0,0,0," + String.valueOf(x2) + ")\"";
 			}
-			if (gap < -1) {
+			if (x2 < -1) {
 				end_img = "<View view_layout=\"" + csi_layout + "\">\r\n"
-						+ "		<BitmapView bitmap_gfx=\"../../Customized/gfx/bottombar/" + imgFile
-						+ "\" layout_borders=\"Rect(0," + String.valueOf(-x2-(size+1)) + ",0,0)\" max_size_limit=\"Point("
-						+ String.valueOf(size) + "," + String.valueOf(size) + ")\"/>\r\n" + "	</View>";
-				/*
-				start_img = "<View view_layout=\"" + csi_layout + "\">\r\n"
-						+ "		<BitmapView bitmap_gfx=\"../../Customized/gfx/bottombar/" + imgFile
-						+ "\" layout_borders=\"Rect(0,0,0,"+String.valueOf(-x1-(size+1))+")\" max_size_limit=\"Point("
-						+ String.valueOf(size) + "," + String.valueOf(size) + ")\"/>\r\n" + "	</View>";
-				*/
+						+ "		<BitmapView template:source=\"Slot\" layout_borders=\"Rect(0," + String.valueOf(-x2-(size+1)) + ",0,0)\"/>\r\n"
+						+ "	</View>";
 			}
 		} else {
 			csi_layout = new String("horizontal");
@@ -197,24 +179,16 @@ public class CSIView {
 				layout_borders = " layout_borders=\"Rect(" + String.valueOf(x1) + ",0," + String.valueOf(x2) + ",0)\"";
 				icon_layout_borders = " layout_borders=\"Rect(0,0," + String.valueOf(x2) + ",0)\"";
 			}
-			if (gap < -1) {
+			if (x2 < -1) {
 				end_img = "<View view_layout=\"" + csi_layout + "\">\r\n"
-						+ "		<BitmapView bitmap_gfx=\"../../Customized/gfx/bottombar/" + imgFile
-						+ "\" layout_borders=\"Rect(" + String.valueOf(-x2-(size+1)) + ",0,0,0)\" max_size_limit=\"Point("
-						+ String.valueOf(size) + "," + String.valueOf(size) + ")\"/>\r\n" + "	</View>";
-				/*
-				start_img = "<View view_layout=\"" + csi_layout + "\">\r\n"
-						+ "		<BitmapView bitmap_gfx=\"../../Customized/gfx/bottombar/" + imgFile
-						+ "\" layout_borders=\"Rect(0,0,"+String.valueOf(-x1-(size+1))+",0)\" max_size_limit=\"Point("
-						+ String.valueOf(size) + "," + String.valueOf(size) + ")\"/>\r\n" + "	</View>";
-						*/
+						+ "		<BitmapView template:source=\"Slot\" layout_borders=\"Rect(" + String.valueOf(-x2-(size+1)) + ",0,0,0)\"/>\r\n"
+						+ "	</View>";
 			}
 		}
 
 		content = content.replaceAll("var_view_layout", csi_layout);
 		content = content.replaceAll("var_layout_borders", layout_borders);
 		content = content.replaceAll("var_icon_layout_borders", icon_layout_borders);
-		//content = content.replaceAll("var_start_img", start_img);
 		content = content.replaceAll("var_end_img", end_img);
 
 		FileManager.stringToFile(targetDir, content);

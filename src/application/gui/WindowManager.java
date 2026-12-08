@@ -1,97 +1,88 @@
 package application.gui;
 
 import application.setting.Settings;
+import javafx.animation.Animation;
+import javafx.beans.property.BooleanProperty;
+import javafx.beans.property.SimpleBooleanProperty;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.scene.image.Image;
+import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 
+/**
+ * Owns the main window. The setup flow (start → install type → customize) swaps views inside one
+ * fixed-size scene, so the window never jumps; Advanced settings open as a single modal window.
+ */
 public class WindowManager {
-	private Stage primaryStage;
-	private String aocDir;
+	private final Stage stage;
+	// host는 배경과 작업 중 오버레이를 맡고, 단계 화면은 content 안에서 바뀐다(페이드는 content에만 건다)
+	private final StackPane content = new StackPane();
+	private final StackPane host = new StackPane(content);
+	private Animation swap;
 	private final Settings settings = Settings.getInstance();
+	/** True while Settings holds Advanced/preset changes that haven't been written with Save yet. */
+	final BooleanProperty pending = new SimpleBooleanProperty();
+	private String aocDir;
 
-	//싱글턴 Settings 전달
-    public Settings getSettings() {
-        return settings;
-    }
+	public WindowManager(Stage stage) {
+		this.stage = stage;
+		Ui.loadFonts();
+		Scene scene = new Scene(host, 640, 500);
+		scene.getStylesheets().add(Ui.CSS);
+		stage.setScene(scene);
+		stage.setTitle("GigaUI");
+		stage.setMinWidth(560);
+		stage.setMinHeight(460);
+		// 창 아이콘을 여러 크기로 넣어 둔다: 제목 표시줄, 작업 표시줄, Alt+Tab이 각자 맞는 크기를 골라 쓴다
+		for (int size : new int[] { 16, 32, 48, 64, 256 })
+			stage.getIcons().add(new Image(WindowManager.class.getResourceAsStream("/application/icon_" + size + ".png")));
+	}
 
-    public WindowManager(Stage stage) {
-        this.primaryStage = stage;
-    }
+	public Settings getSettings() {
+		return settings;
+	}
 
-    //1번째창
-    public void showStart() {
-        new StartWindow(primaryStage, this).show();
-    }
+	public void showStart() {
+		show(new StartView(this).view());
+		stage.show();
+	}
 
-    public void showInstallTypeWindow() {
-        new InstallTypeWindow(primaryStage, this).show();
-    }
-    
-    public void showCustom() {
-        new CustomWindow(primaryStage, this).show();
-    }
-    
-    //두번째 스테이지인 Advanced 최초생성
-    public void showAdvanced() {
-        Stage popup = new Stage();
-        popup.initOwner(primaryStage);
-        new AdvancedWindow(popup, this).show();
-    }
-    
-    // 다시 Advanced로 돌아가기
-    public void showAdvanced(Stage currentStage) {
-        new AdvancedWindow(currentStage, this).show();
-    }
-    
-    public void showTopBuffIcons(Stage currentStage) {
-        new TopBuffIconsWindow(currentStage, this).show();
-    }
-    
-    public void showMiniSlot(Stage currentStage) {
-        new MiniSlotWindow(currentStage, this).show();
-    }
-    
-    public void showMainPortrait(Stage currentStage) {
-        new MainPortraitWindow(currentStage, this).show();
-    }
-    
-    public void showFloatingPortrait(Stage currentStage) {
-        new FloatingPortraitWindow(currentStage, this).show();
-    }
-    
-    public void showCastBarWindow(Stage currentStage) {
-        new CastBarWindow(currentStage, this).show();
-    }
-    
-    public void showCSIWindow(Stage currentStage) {
-        new CSIWindow(currentStage, this).show();
-    }
-    
-    public void showSoulShardWindow(Stage currentStage) {
-        new SoulShardWindow(currentStage, this).show();
-    }
-    
-    public void showUnitListWindow(Stage currentStage) {
-        new UnitListWindow(currentStage, this).show();
-    }
-    
-    public void showOverheadWindow(Stage currentStage) {
-        new OverheadWindow(currentStage, this).show();
-    }
-    
-    public void showFontWindow(Stage currentStage) {
-        new FontWindow(currentStage, this).show();
-    }
-    
-    public void showDarkModeWindow(Stage currentStage) {
-    	new DarkModeWindow(currentStage, this).show();
-    }
-    
+	void showInstallType() {
+		show(new InstallTypeView(this).view());
+	}
 
-    public void setAoCDir(String dir) {
-        this.aocDir = dir;
-    }
+	void showCustom() {
+		show(new CustomView(this).view());
+	}
 
-    public String getAoCDir() {
-        return aocDir;
-    }
+	void openAdvanced(Runnable onCommitted) {
+		new SettingsWindow(stage, settings, () -> {
+			pending.set(true);
+			onCommitted.run();
+		}).show();
+	}
+
+	/** 단계 화면 전환. 처음 한 번은 바로 보여주고, 그 뒤로는 앱 공통 페이드로 바꾼다. */
+	private void show(Parent view) {
+		if (content.getChildren().isEmpty()) content.getChildren().setAll(view);
+		else swap = Ui.swap(swap, () -> content.getChildren().setAll(view), content);
+	}
+
+	/** Host for busy overlays. */
+	StackPane host() {
+		return host;
+	}
+
+	Stage stage() {
+		return stage;
+	}
+
+	public void setAoCDir(String dir) {
+		this.aocDir = dir;
+	}
+
+	public String getAoCDir() {
+		return aocDir;
+	}
 }

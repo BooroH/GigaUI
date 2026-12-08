@@ -1,3 +1,27 @@
+Ver 3.0.0
+Addon
+- New feature : Analyzer - in-game parser that runs without any background app running
+- You can run Analyzer through Emote window, or type cmd in chat '/loadclip GigaUI_Analyzer.swf'
+
+UI
+- The Emote window will now function as a toolbar
+- You can customize the items to include in the Emote window via the app
+- Reduced the contrast between the bg and fg of the elements
+- You can now adjust the opacity of backgrounds (such as portraits or actionbars) to 100%.
+- Changed Old School recource bar texture
+- Included CSI changes that were missing in v2.4.0
+- Now you can customize global,group and raid chat colors
+- changed default presets
+
+APP
+- Renewed the app
+- The app now provides a preview of how the UI is laid out and how its appearance changes
+- The app now attempts to guess the folder where Age of Conan is installed
+- The app now remembers the installation location where you last installed GigaUI or completed the setup
+- 'Uninstall' feature has been added
+- 'Import' and 'Export' now use the 'profile' folder as the default path
+
+
 ************* Ver 2.4.0 *************
 ** UI **
 - Color reboot: you can now choose one of three color sets

@@ -103,7 +103,7 @@ public class Settings {
 	private double overheadHPAlpha = 0.9;
 	private double groupHPAlpha = 0.95;
 	private double raidHPAlpha = 0.95;
-	private double csi_highlight_alpha = 70;
+	private double csi_highlight_alpha = 0.6;
 	private double group_nameBg_alpha = 0.7;
 	private double raid_nameBg_alpha = 0.7;
 	private double stackPlateAlpha = 0.5;
@@ -134,10 +134,45 @@ public class Settings {
 	private String overheadFontWeight = "GG Regular";
 	private String stackColor = "dbdddf";
 	private String buffTimerColor = "dbdddf";
-	private String colorSet = "hyb";
+	private String colorSet = "clr";
 	private String stackWeight = "Medium";
 	private String timerLayout = "Below";
+	private String globalChatColor = "";
+	private String groupChatColor = "";
+	private String raidChatColor = "";
+	private String emoteViewLayout = "1|4x2|A|volume,particles,analyzer,logcombat||0,40,80|Custom";
 	
+	public String getEmoteViewLayout() {
+		return emoteViewLayout;
+	}
+
+	public void setEmoteViewLayout(String emoteViewLayout) {
+		this.emoteViewLayout = emoteViewLayout;
+	}
+	
+	public String getRaidChatColor() {
+		return raidChatColor;
+	}
+
+	public void setRaidChatColor(String raidChatColor) {
+		this.raidChatColor = raidChatColor;
+	}
+	
+	public String getGroupChatColor() {
+		return groupChatColor;
+	}
+
+	public void setGroupChatColor(String groupChatColor) {
+		this.groupChatColor = groupChatColor;
+	}
+	
+	public String getGlobalChatColor() {
+		return globalChatColor;
+	}
+
+	public void setGlobalChatColor(String globalChatColor) {
+		this.globalChatColor = globalChatColor;
+	}
 	
 	public double getStackPlateAlpha() {
 		return stackPlateAlpha;

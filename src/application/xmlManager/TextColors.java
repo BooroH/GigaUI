@@ -23,6 +23,33 @@ public class TextColors {
 		else {
 			settings.setDmgTextGigaSolution(false);
 		}
+		
+		//글로벌챗컬러
+		p = Pattern.compile("<HTMLColor\\s+name=\"ctch_misc_text\"\\s+color=\"0x([0-9a-fA-F]{6})\"");
+		m = p.matcher(content);
+
+		if (m.find()) {
+		    String color = m.group(1);
+		    settings.setGlobalChatColor(color);
+		}
+		
+		//그룹챗컬러
+		p = Pattern.compile("<HTMLColor\\s+name=\"ctch_team_text\"\\s+color=\"0x([0-9a-fA-F]{6})\"");
+		m = p.matcher(content);
+
+		if (m.find()) {
+		    String color = m.group(1);
+		    settings.setGroupChatColor(color);
+		}
+		
+		//레이드챗컬러
+		p = Pattern.compile("<HTMLColor\\s+name=\"ctch_raid_text\"\\s+color=\"0x([0-9a-fA-F]{6})\"");
+		m = p.matcher(content);
+
+		if (m.find()) {
+		    String color = m.group(1);
+		    settings.setRaidChatColor(color);
+		}
 
 
 	}
@@ -142,6 +169,15 @@ public class TextColors {
 		}
 		
 		content = content.replaceAll("var_dmgText", dmgText);
+		
+		String globalChatColor = settings.getGlobalChatColor();
+		content = content.replaceAll("var_globalChatColor", globalChatColor);
+		
+		String groupChatColor = settings.getGroupChatColor();
+		content = content.replaceAll("var_groupChatColor", groupChatColor);
+		
+		String raidChatColor = settings.getRaidChatColor();
+		content = content.replaceAll("var_raidChatColor", raidChatColor);
 
 		FileManager.stringToFile(targetDir, content);
 
