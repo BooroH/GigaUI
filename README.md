@@ -17,8 +17,8 @@ GigaUI passes the Age of Conan Patcher's file integrity check. (no core game fil
 - Overhead debuff tracker - see debuffs above enemy nameplates
 
 ## How to install?
-<br>Latest release : https://github.com/BooroH/GigaUI/releases/latest
-Download the latest version, extract it, and run GigaUI.exe. If a Windows warning appears, click "More info" and then "Run anyway" to proceed. Windows shows a warning because the exe is not code-signed (signing certificates are costly for a free project).
+Latest release : https://github.com/BooroH/GigaUI/releases/latest
+<br>Download the latest version, extract it, and run GigaUI.exe. If a Windows warning appears, click "More info" and then "Run anyway" to proceed. Windows shows a warning because the exe is not code-signed (signing certificates are costly for a free project).
 
 ## Contact
 Bug reports & suggestions: [GitHub Issues](https://github.com/BooroH/GigaUI/issues)
