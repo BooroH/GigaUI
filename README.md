@@ -11,7 +11,10 @@ Since GigaUI is a 100% legitimate UI, there are no issues with launching the gam
 - Highly customizable – resize, reposition, color shift and more
 - Custom Emote window - a convenient toolbar that you can customize yourself
 - Built-in DPS parser – no background app required
-- Rotation simulator, overhead debuff tracker is coming soon
+
+**Coming Soon**
+- Rotation simulator
+- Overhead debuff tracker
 
 <br>**How to install?**
 
