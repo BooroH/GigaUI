@@ -10,7 +10,7 @@ GigaUI passes the Age of Conan Patcher's file integrity check. (no core game fil
 - 4K support - scales cleanly at 4K resolution
 - Highly customizable – resize, reposition, color shift and more
 - Emote window editor - build your own quick-access panel for options, scripts, and addons
-- Built-in DPS parser – no background app required
+- Built-in DPS parser – no background app required<br>
 ![GigaUI Analyzer](src/preview/analyzer.png)
 
 ## Coming Soon
