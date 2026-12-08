@@ -1,25 +1,26 @@
 ## GigaUI – Read the Fight. Win the Fight.
-GigaUI is a custom UI for Age of Conan, designed to help you unlock your full potential.
+GigaUI is a custom UI for Age of Conan, designed to help your gameplay.
 
 Don’t let a hard-to-read UI cause you to lose a fight.
 
-GigaUI passes the Age of Conan Patcher's file integrity check, no core game files are modified.
+GigaUI passes the Age of Conan Patcher's file integrity check. (no core game files are modified)
 
-<br>**Features**
-- Good readability - designed levels to make important information stand out more
-- 4K support - The first and only UI to support 4K
+<br>## Features
+- Better readability – clear visual hierarchy so key information stands out
+- 4K support - scales cleanly at 4K resolution
 - Highly customizable – resize, reposition, color shift and more
-- Custom Emote window - a convenient toolbar that you can customize yourself
+- Emote window editor - build your own quick-access panel for options, scripts, and addons
 - Built-in DPS parser – no background app required
 
-**Coming Soon**
+## Coming Soon
 - Rotation simulator - plan and test your combo rotations
 - Overhead debuff tracker - see debuffs above enemy nameplates
 
-<br>**How to install?**
+<br>## How to install?
 
-Download the latest version from the release page and run GigaUI.exe. If a Windows warning appears, click "More info" and then "Run anyway" to proceed. Windows shows a warning because the exe is not code-signed (signing certificates are costly for a free project).
+Download the latest version, extract it, and run GigaUI.exe. If a Windows warning appears, click "More info" and then "Run anyway" to proceed. Windows shows a warning because the exe is not code-signed (signing certificates are costly for a free project).
 
-<br>Lastest release : https://github.com/BooroH/GigaUI/releases/tag/v3.0.0
-<br>My youtube channel : https://www.youtube.com/@booro7349
-<br>Discord @official_booro
+<br>Latest release : https://github.com/BooroH/GigaUI/releases/latest
+<br>Bug reports & suggestions: [GitHub Issues](https://github.com/BooroH/GigaUI/issues)
+<br>YouTube : https://www.youtube.com/@booro7349
+<br>Discord DM: official_booro
