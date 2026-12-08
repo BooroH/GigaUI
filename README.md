@@ -11,9 +11,11 @@ GigaUI passes the Age of Conan Patcher's file integrity check. (no core game fil
 - Highly customizable – resize, reposition, color shift and more
 - Emote window editor - build your own quick-access panel for options, scripts, and addons
 - Built-in DPS parser – no background app required
+![GigaUI Analyzer](src/preview/analyzer.png)
 
 ## Coming Soon
 - Rotation simulator - plan and test your combo rotations
+
 - Overhead debuff tracker - see debuffs above enemy nameplates
 
 ## How to install?
