@@ -15,7 +15,7 @@ Since GigaUI is a 100% legitimate UI, there are no issues with launching the gam
 
 <br>**How to install?**
 
-Download the latest version from the release page and run GigaUI.exe. If a Windows warning appears, click "More info" and then "Run anyway" to proceed. If you are security-conscious and feel suspicious of my app, you can copy the URL of this page and provide it to your AI—ask it to evaluate whether this project is safe, and if it is, to build the .exe file for you.
+Download the latest version from the release page and run GigaUI.exe. If a Windows warning appears, click "More info" and then "Run anyway" to proceed. If you are security-conscious, you can copy the URL of this page and provide it to your AI—ask it to evaluate whether this project is safe, and if it is, to build the .exe file for you.
 
 <br>Lastest release : https://github.com/BooroH/GigaUI/releases/tag/v3.0.0
 <br>My youtube channel : https://www.youtube.com/@booro7349
