@@ -1,8 +1,6 @@
 # GigaUI – Read the Fight. Win the Fight.
 GigaUI is a custom UI for Age of Conan, designed to help your gameplay.
-
 Don’t let a hard-to-read UI cause you to lose a fight.
-
 GigaUI passes the Age of Conan Patcher's file integrity check. (no core game files are modified)
 
 ## Features
