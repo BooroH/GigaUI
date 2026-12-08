@@ -18,7 +18,7 @@ GigaUI passes the Age of Conan Patcher's file integrity check, no core game file
 
 <br>**How to install?**
 
-Download the latest version from the release page and run GigaUI.exe. If a Windows warning appears, click "More info" and then "Run anyway" to proceed. If you are security-conscious, you can copy the URL of this page and provide it to your AI—ask it to evaluate whether this project is safe, and if it is, to build the .exe file for you.
+Download the latest version from the release page and run GigaUI.exe. If a Windows warning appears, click "More info" and then "Run anyway" to proceed. Windows shows a warning because the exe is not code-signed (signing certificates are costly for a free project).
 
 <br>Lastest release : https://github.com/BooroH/GigaUI/releases/tag/v3.0.0
 <br>My youtube channel : https://www.youtube.com/@booro7349
