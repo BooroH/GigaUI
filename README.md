@@ -15,9 +15,8 @@ GigaUI passes the Age of Conan Patcher's file integrity check. (no core game fil
 
 ## Coming Soon
 - Rotation simulator - plan and test your combo rotations
-<img src="src/preview/simulator.png" width="420">
-
 - Overhead debuff tracker - see debuffs above enemy nameplates
+<img src="src/preview/simulator.png" width="420">
 
 ## How to install?
 Latest release : https://github.com/BooroH/GigaUI/releases/latest
