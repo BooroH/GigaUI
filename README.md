@@ -15,7 +15,6 @@ GigaUI passes the Age of Conan Patcher's file integrity check (no core game file
 - Emote window editor – build your own quick-access panel for options, scripts, and addons
 - Built-in DPS parser – no background app required<br>
 <img src="src/preview/analyzer.png" width="185"><br>
-*Open from the Emote window, or type `/loadclip GigaUI_Analyzer.swf` in chat.*
 
 ## Coming Soon
 - Overhead debuff tracker – see debuffs above enemy nameplates
@@ -30,6 +29,17 @@ GigaUI passes the Age of Conan Patcher's file integrity check (no core game file
 If a Windows warning appears, click "More info" and then "Run anyway". Windows shows this warning because the exe is not code-signed (signing certificates are costly for a free project).
 
 To uninstall, run `GigaUI.exe` and use the Uninstall button.
+
+## Usage
+#### Customization
+- Change settings in `GigaUI.exe`, then type `/reloadui` in the game chat to apply them instantly. Some font changes require a game restart.
+- Save or load your settings with the Import / Export buttons on the Customize page.
+#### Analyzer
+1. Open the Analyzer from the Emote window, or type `/loadclip GigaUI_Analyzer.swf` in chat.
+2. Before the fight, click **Logcombat ON** in the Emote window (or type `/logcombat on`).
+3. After the fight, click **Logcombat OFF** (or type `/logcombat off`).
+4. In the Analyzer, click **Scan**, select a combat log, and click **Parse**.
+5. To share the results, click **Print**, then click the link in chat. System messages must be enabled.
 
 ## Build
 - JDK 25 (targeting Java 24), JavaFX SDK 27.0.1
