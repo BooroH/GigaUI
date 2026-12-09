@@ -1,4 +1,7 @@
 # GigaUI – Read the Fight. Win the Fight.
+
+**[⬇ Download the latest release](https://github.com/BooroH/GigaUI/releases/latest)**
+
 GigaUI is a custom UI for Age of Conan, designed to improve your gameplay.
 
 Don't let a hard-to-read UI cause you to lose a fight.
@@ -15,8 +18,8 @@ GigaUI passes the Age of Conan Patcher's file integrity check (no core game file
 *Open from the Emote window, or type `/loadclip GigaUI_Analyzer.swf` in chat.*
 
 ## Coming Soon
-- Rotation simulator – plan and test your combo rotations
-- Overhead debuff tracker – see debuffs above enemy nameplates<br>
+- Overhead debuff tracker – see debuffs above enemy nameplates
+- Rotation simulator – plan and test your combo rotations<br>
 <img src="src/preview/simulator.png" width="410"><br>
 *Work in progress*
 
@@ -29,7 +32,8 @@ If a Windows warning appears, click "More info" and then "Run anyway". Windows s
 To uninstall, run `GigaUI.exe` and use the Uninstall button.
 
 ## Build
-- JDK 25 (compiled at Java 24 level), JavaFX 27
+- JDK 25 (targeting Java 24), JavaFX SDK 27.0.1
+- Eclipse + e(fx)clipse
 - Encoding: UTF-8
 
 ## Contact
@@ -41,6 +45,6 @@ To uninstall, run `GigaUI.exe` and use the Uninstall button.
 © 2026 BooroH. All rights reserved.
 
 - You may download, build, use, and modify GigaUI for personal use.
-- You may not redistribute any modified version of GigaUI without permission.
+- You may not redistribute GigaUI or any modified version of it without permission.
 
 Age of Conan and its original assets are property of Funcom.
