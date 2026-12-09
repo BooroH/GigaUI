@@ -9,7 +9,8 @@ Don't let a hard-to-read UI cause you to lose a fight.
 GigaUI passes the Age of Conan Patcher's file integrity check (no core game files are modified).
 
 ## Features
-- Better readability – clear visual hierarchy so key information stands out
+- Better readability – clear visual hierarchy so key information stands out<br>
+<img src="src/preview/clarity.png"><br>
 - 4K support – scales cleanly at 4K resolution
 - Highly customizable – resize, reposition, color shift, and more
 - Emote window editor – build your own quick-access panel for options, scripts, and addons
