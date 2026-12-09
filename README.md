@@ -9,20 +9,23 @@ Don't let a hard-to-read UI cause you to lose a fight.
 GigaUI passes the Age of Conan Patcher's file integrity check (no core game files are modified).
 
 ## Features
-- Better readability – clear visual hierarchy so key information stands out<br>
-<img src="src/preview/clarity.png"><br>
+- Better readability – clear visual hierarchy so key information stands out
 - 4K support – scales cleanly at 4K resolution
 - Highly customizable – resize, reposition, color shift, and more
 - Emote window editor – build your own quick-access panel for options, scripts, and addons
-  <img height="240" alt="emotepage" src="https://github.com/user-attachments/assets/c1714318-bca4-49aa-9986-560428521144" />
-- Built-in DPS parser – no background app required<br>
-<img src="src/preview/analyzer.png" height="240"><br>
+- Built-in DPS parser – no background app required
+
+| Readability | Emote window editor | DPS parser |
+|:---:|:---:|:---:|
+| <img src="src/preview/clarity.png" height="200"> | <img src="https://github.com/user-attachments/assets/c1714318-bca4-49aa-9986-560428521144" height="200"> | <img src="src/preview/analyzer.png" height="200"> |
 
 ## Coming Soon
 - Overhead debuff tracker – see debuffs above enemy nameplates
-- Rotation simulator – plan and test your combo rotations<br>
-<img src="src/preview/simulator.png" height="240"><br>
-*Work in progress*
+- Rotation simulator – plan and test your combo rotations
+
+| Rotation simulator *(Work in progress)* |
+|:---:|
+| <img src="src/preview/simulator.png" height="200"> |
 
 ## Installation
 1. Download the [latest release](https://github.com/BooroH/GigaUI/releases/latest).
