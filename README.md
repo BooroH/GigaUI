@@ -39,5 +39,8 @@ Bug reports & suggestions: [GitHub Issues](https://github.com/BooroH/GigaUI/issu
 
 ## License
 © 2026 BooroH. All rights reserved.
-You may download, build, and use GigaUI for personal use. Redistribution or modified versions require permission.
+
+- You may download, build, use, and modify GigaUI for personal use.
+- You may not redistribute any modified version of GigaUI without permission.
+
 Age of Conan and its original assets are property of Funcom.
