@@ -33,9 +33,9 @@ To uninstall, run `GigaUI.exe` and use the Uninstall button.
 - Encoding: UTF-8
 
 ## Contact
-Bug reports & suggestions: [GitHub Issues](https://github.com/BooroH/GigaUI/issues)
-<br>YouTube: https://www.youtube.com/@booro7349
-<br>Discord DM: official_booro
+- Bug reports & suggestions: [GitHub Issues](https://github.com/BooroH/GigaUI/issues)
+- YouTube: https://www.youtube.com/@booro7349
+- Discord DM: official_booro
 
 ## License
 © 2026 BooroH. All rights reserved.
