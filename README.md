@@ -1,6 +1,6 @@
 # GigaUI – Read the Fight. Win the Fight.
 
-**[⬇ Download the latest release](https://github.com/BooroH/GigaUI/releases/latest)**
+**[⬇ Download](https://github.com/BooroH/GigaUI/releases/latest)**
 
 GigaUI is a custom UI for Age of Conan, designed to improve your gameplay.
 
